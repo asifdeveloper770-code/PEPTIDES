@@ -84,7 +84,7 @@ export default function Cart({
             initial={{ x: "100%" }}
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
+            transition={{ type: "spring" as const, damping: 25, stiffness: 200 }}
             className="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-brand-box border-l border-white/5 flex flex-col justify-between shadow-2xl"
           >
             {/* Header */}

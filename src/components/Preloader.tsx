@@ -86,7 +86,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             id="node-top"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 100, delay: 0.1 }}
+            transition={{ type: "spring" as const, stiffness: 100, delay: 0.1 }}
             className="absolute top-4 left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-brand-cyan flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.8)]"
           >
             <span className="text-[10px] font-bold text-brand-dark font-mono">GLP</span>
@@ -97,7 +97,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             id="node-left"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 100, delay: 0.3 }}
+            transition={{ type: "spring" as const, stiffness: 100, delay: 0.3 }}
             className="absolute bottom-6 left-4 w-10 h-10 rounded-full bg-brand-cyan flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.8)]"
           >
             <span className="text-[10px] font-bold text-brand-dark font-mono">GIP</span>
@@ -108,7 +108,7 @@ export default function Preloader({ onComplete }: PreloaderProps) {
             id="node-right"
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            transition={{ type: "spring", stiffness: 100, delay: 0.5 }}
+            transition={{ type: "spring" as const, stiffness: 100, delay: 0.5 }}
             className="absolute bottom-6 right-4 w-10 h-10 rounded-full bg-brand-cyan flex items-center justify-center shadow-[0_0_15px_rgba(6,182,212,0.8)]"
           >
             <span className="text-[9px] font-bold text-brand-dark font-mono">GCG</span>

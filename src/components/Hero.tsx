@@ -41,11 +41,10 @@ export default function Hero({
               <button
                 key={p.id}
                 onClick={() => onSelectProduct(p.id)}
-                className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-display font-semibold tracking-wider transition-all duration-300 cursor-pointer ${
-                  activeProductId === p.id
-                    ? "bg-gradient-to-r from-brand-cyan to-brand-blue text-brand-dark shadow-[0_4px_15px_rgba(6,182,212,0.3)]"
-                    : "text-slate-400 hover:text-white"
-                }`}
+                className={`px-5 py-3 rounded-xl text-xs sm:text-sm font-display font-semibold tracking-wider transition-all duration-300 cursor-pointer ${activeProductId === p.id
+                  ? "bg-gradient-to-r from-brand-cyan to-brand-blue text-brand-dark shadow-[0_4px_15px_rgba(6,182,212,0.3)]"
+                  : "text-slate-400 hover:text-white"
+                  }`}
               >
                 {p.name}
               </button>
@@ -62,7 +61,7 @@ export default function Hero({
                 initial={{ opacity: 0, x: -50 }}
                 animate={{ opacity: 1, x: 0 }}
                 exit={{ opacity: 0, x: 50 }}
-                transition={{ duration: 0.5, ease: "easeOut" }}
+                transition={{ duration: 0.5, ease: "easeOut" as const }}
                 className="w-full"
               >
                 {/* Lab Tested Pill */}
@@ -79,8 +78,14 @@ export default function Hero({
                 </span>
 
                 {/* Large Bold Heading */}
-                <h1 className="text-4xl sm:text-5xl md:text-7xl font-display font-black text-transparent bg-clip-text bg-gradient-to-r from-gray-300 via-white to-gray-400 tracking-tight uppercase leading-[0.9] mb-4">
-                  {activeProduct.name}{" "}
+                <h1
+                  className="chrome-title text-4xl sm:text-5xl md:text-7xl font-display font-black tracking-tight uppercase leading-[0.9] mb-4"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(180deg,#ffffff 0%,#f3f4f6 18%,#9ca3af 35%,#ffffff 50%,#6b7280 65%,#f9fafb 82%,#d1d5db 100%)"
+                  }}
+                >
+                  {activeProduct.name}
                   <span className="text-brand-cyan block md:inline text-glow-cyan">
                     {activeProduct.concentration}
                   </span>
@@ -147,7 +152,7 @@ export default function Hero({
                 initial={{ opacity: 0, scale: 0.8, rotate: -5 }}
                 animate={{ opacity: 1, scale: 1, rotate: 0 }}
                 exit={{ opacity: 0, scale: 0.8, rotate: 5 }}
-                transition={{ type: "spring", stiffness: 80, damping: 15 }}
+                transition={{ type: "spring" as const, stiffness: 80, damping: 15 }}
                 className="relative w-full max-w-sm sm:max-w-md aspect-square flex items-center justify-center"
               >
                 {/* Interactive Glassmorphism Showcase Card */}
@@ -205,6 +210,6 @@ export default function Hero({
           </div>
         </div>
       </div>
-    </section>
+    </section >
   );
 }
